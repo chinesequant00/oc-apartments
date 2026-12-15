@@ -2,87 +2,180 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#14213d">
+<meta name="theme-color" content="#0f1b33" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Apartments">
 <title>OC Apartment Shortlist</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏡</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f1b33'/><path d='M50 22 20 46v32h20V60h20v18h20V46z' fill='%23e9b949'/></svg>">
 <style>
-:root{--navy:#14213d;--gold:#f5b700;--bg:#f6f4ef;--card:#fff;--ink:#1d1d1f;--mut:#6b6b70;--ok:#1a7f37;--no:#b3261e;--line:#e6e2d8;--r:16px}
-*{box-sizing:border-box}
-body{margin:0;font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
-header{background:var(--navy);color:#fff;padding:22px 18px 18px;padding-top:max(22px,env(safe-area-inset-top))}
-header h1{margin:0;font-size:24px}
-header p{margin:6px 0 0;opacity:.85;font-size:14px}
-.pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-.pill{background:rgba(255,255,255,.14);border-radius:99px;padding:4px 10px;font-size:13px}
-main{max-width:720px;margin:0 auto;padding:12px 12px 80px}
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px}
-.tabs{display:flex;background:#e9e5da;border-radius:12px;padding:4px;gap:4px}
-.tabs button{flex:1;border:0;background:none;padding:10px 6px;border-radius:9px;font:600 14px inherit;color:var(--mut);font-family:inherit}
-.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.row{display:flex;gap:8px;margin-top:8px;overflow-x:auto;scrollbar-width:none}
-.row::-webkit-scrollbar{display:none}
-.chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 12px;font:14px inherit;font-family:inherit;color:var(--ink)}
-.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-select.chip{appearance:none;-webkit-appearance:none;padding-right:12px}
-.count{color:var(--mut);font-size:13px;margin:6px 2px 0}
-.card{background:var(--card);border-radius:var(--r);padding:16px;margin:12px 0;box-shadow:0 1px 2px rgba(0,0,0,.06);border:1px solid var(--line)}
-.card.top{border:2px solid var(--gold)}
-.hd{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.hd h2{margin:0;font-size:18px;line-height:1.25}
-.sub{color:var(--mut);font-size:14px;margin-top:2px}
-.fav{border:0;background:none;font-size:26px;line-height:1;padding:0 2px;cursor:pointer}
-.price{font-size:22px;font-weight:700;margin:10px 0 2px}
-.meta{color:var(--mut);font-size:14px}
-.feat{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
-.f{font-size:13px;padding:4px 9px;border-radius:99px;background:#eef6f0;color:var(--ok);font-weight:600}
-.f.x{background:#f7eceb;color:var(--no);font-weight:500}
-.f.w{background:#fff6d6;color:#7a5a00}
-.ck{background:#f7f5ef;border-radius:12px;padding:10px 12px;font-size:14px;margin:10px 0}
-.ck b{display:inline-block;min-width:78px}
-.ck div{margin:3px 0}
-.ck a{color:var(--mut);font-size:12px}
-.btns{display:flex;gap:8px;margin-top:12px}
-.btn{flex:1;text-align:center;text-decoration:none;padding:12px;border-radius:12px;font-weight:600;font-size:15px}
+:root{
+  --bg:#f4f2ee;--card:#fff;--ink:#14161a;--mut:#6e717a;--soft:#f6f4f0;--line:rgba(20,22,26,.08);
+  --navy:#0f1b33;--navy2:#1d3160;--gold:#e9b949;--ok:#16794a;--okb:#e7f5ee;--no:#b4372c;--nob:#fbecea;
+  --amb:#8a5a00;--ambb:#fff3d6;--blu:#1f5fbf;--blub:#e8f0fc;--gry:#5b5f68;--gryb:#eeeef0;
+  --sh:0 1px 2px rgba(15,27,51,.05),0 6px 20px rgba(15,27,51,.06);--r:20px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0b0d12;--card:#151821;--ink:#eef0f4;--mut:#9aa0ab;--soft:#1c2030;--line:rgba(255,255,255,.08);
+  --okb:#123324;--ok:#5fd39a;--nob:#3a1a17;--no:#ff8a7d;--ambb:#3a2c0c;--amb:#f3c560;--blub:#14274a;--blu:#8db6ff;--gryb:#23262f;--gry:#b6bac4;
+  --sh:0 1px 2px rgba(0,0,0,.4)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+button,select{font:inherit;color:inherit}
+svg{display:block}
+/* header */
+header{background:radial-gradient(120% 140% at 0% 0%,var(--navy2) 0%,var(--navy) 60%);color:#fff;padding:calc(env(safe-area-inset-top) + 26px) 20px 56px}
+.wrap{max-width:680px;margin:0 auto}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700}
+header h1{margin:6px 0 4px;font-size:30px;line-height:1.1;letter-spacing:-.02em}
+header p{margin:0;color:rgba(255,255,255,.72);font-size:15px}
+.specs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+.spec{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:10px 8px;text-align:center}
+.spec b{display:block;font-size:17px;letter-spacing:-.01em}
+.spec span{font-size:11px;color:rgba(255,255,255,.65);text-transform:uppercase;letter-spacing:.06em}
+/* controls */
+main{padding:0 14px calc(env(safe-area-inset-bottom) + 96px);margin-top:-34px}
+.controls{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:12px;position:sticky;top:calc(env(safe-area-inset-top) + 8px);z-index:6}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:-2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:0;background:var(--soft);border-radius:99px;padding:8px 14px;font-size:14px;font-weight:600;color:var(--mut);cursor:pointer;transition:background .15s,color .15s}
+.chip.on{background:var(--ink);color:var(--card)}
+.sub-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding:0 2px}
+.count{font-size:13px;color:var(--mut);font-weight:500}
+.sort{position:relative;display:flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--ink)}
+.sort select{appearance:none;-webkit-appearance:none;border:0;background:transparent;font-weight:600;font-size:13px;padding:4px 16px 4px 0;cursor:pointer}
+.sort svg{position:absolute;right:0;pointer-events:none}
+.tip{margin:14px 4px 0;font-size:13px;color:var(--mut)}
+/* cards */
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);margin:14px 0;overflow:hidden;animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ch{padding:16px 16px 0}
+.top{display:flex;align-items:center;gap:8px;min-height:28px}
+.rk{width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--gold);font-size:13px;font-weight:800;display:grid;place-items:center;flex:none}
+.badge{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;letter-spacing:.01em}
+.v-best{background:var(--okb);color:var(--ok)}.v-pos{background:var(--blub);color:var(--blu)}.v-bord{background:var(--ambb);color:var(--amb)}.v-long{background:var(--gryb);color:var(--gry)}.v-no{background:var(--nob);color:var(--no)}
+.new{background:var(--ambb);color:var(--amb)}
+.fav{margin-left:auto;border:0;background:var(--soft);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;cursor:pointer;transition:transform .15s}
+.fav:active{transform:scale(.9)}
+.fav svg{width:20px;height:20px;fill:none;stroke:var(--mut);stroke-width:2}
+.fav.on svg{fill:#e5484d;stroke:#e5484d}
+h2{margin:0 0 2px;font-size:20px;line-height:1.2;letter-spacing:-.015em}
+.addr{color:var(--mut);font-size:14px}
+.pr{display:flex;align-items:baseline;gap:6px;margin-top:12px}
+.pr b{font-size:28px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pr span{color:var(--mut);font-size:14px}
+.stats{display:flex;gap:14px;margin-top:4px;color:var(--mut);font-size:14px;flex-wrap:wrap}
+.stats i{font-style:normal;color:var(--ink);font-weight:600}
+.warn{color:var(--no)!important}
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0 0}
+.f{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:14px;background:var(--okb);color:var(--ok);font-size:11.5px;font-weight:600;text-align:center;line-height:1.15}
+.f svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.f.x{background:var(--soft);color:var(--mut);opacity:.75}
+.f.x svg{opacity:.6}
+/* photos */
+.gal{position:relative;aspect-ratio:16/10;background:var(--soft)}
+.gal .sc{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gal .sc::-webkit-scrollbar{display:none}
+.gal img{flex:none;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;background:var(--soft)}
+.gal .n{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.gal .ov{position:absolute;left:10px;top:10px;right:10px;display:flex;align-items:center;gap:6px}
+.gal .ov .badge,.gal .ov .rk{box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.gal .ov .fav{background:rgba(255,255,255,.9)}
+.gal .ov .badge{background:rgba(255,255,255,.94)}
+.gal .ov .v-best{color:#16794a}.gal .ov .v-pos{color:#1f5fbf}.gal .ov .v-bord{color:#8a5a00}.gal .ov .v-long{color:#5b5f68}.gal .ov .v-no{color:#b4372c}.gal .ov .new{color:#8a5a00}
+.nophoto{display:grid;place-items:center;height:100%;color:var(--mut);font-size:13px;font-weight:600;background:linear-gradient(135deg,var(--soft),var(--card))}
+.nophoto svg{width:34px;height:34px;stroke:var(--mut);fill:none;stroke-width:1.5;margin:0 auto 6px;opacity:.6}
+.credit{font-size:11px;color:var(--mut);padding:6px 16px 0;text-align:right}
+/* research */
+.ck{margin:14px 16px 0;border-radius:16px;background:var(--soft)}
+.ck summary{list-style:none;display:flex;align-items:center;gap:8px;padding:12px 14px;cursor:pointer;font-size:14px;font-weight:700}
+.ck summary::-webkit-details-marker{display:none}
+.ck summary small{font-weight:500;color:var(--mut)}
+.ck summary svg{margin-left:auto;transition:transform .2s}
+.ck[open] summary svg{transform:rotate(180deg)}
+.kv{padding:0 14px 12px}
+.kv div{display:grid;grid-template-columns:86px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.kv dt{color:var(--mut);font-size:13px;font-weight:600}
+.kv dd{margin:0}
+.kv .hl dd{color:var(--amb);font-weight:600}
+.kv a{display:inline-block;margin-top:8px;font-size:13px;color:var(--blu);text-decoration:none;font-weight:600}
+/* actions */
+.act{display:grid;grid-template-columns:1fr auto;gap:8px;padding:14px 16px 0}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;padding:13px 16px;border-radius:14px;font-weight:700;font-size:15px;transition:transform .1s,opacity .15s}
+.btn:active{transform:scale(.98);opacity:.85}
 .btn.p{background:var(--navy);color:#fff}
-.btn.s{background:#eee9dd;color:var(--ink)}
-.st{margin-top:10px;width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);font:15px inherit;font-family:inherit;background:#fff;color:var(--ink)}
-details{background:#fff;border-radius:var(--r);border:1px solid var(--line);padding:14px 16px;margin:12px 0}
-summary{font-weight:700;cursor:pointer}
-details li{margin:6px 0}
-.empty{text-align:center;color:var(--mut);padding:30px}
-footer{color:var(--mut);font-size:12px;text-align:center;padding:10px 16px 30px}
+@media (prefers-color-scheme:dark){.btn.p{background:var(--gold);color:#14161a}.rk{background:var(--gold);color:#14161a}}
+.btn.s{background:var(--soft);color:var(--ink)}
+.btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.status{display:flex;align-items:center;gap:10px;margin:12px 16px 16px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);position:relative}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--mut);flex:none}
+.status select{appearance:none;-webkit-appearance:none;border:0;background:transparent;flex:1;font-size:14px;font-weight:600;padding:2px 0;cursor:pointer}
+.status label{font-size:13px;color:var(--mut)}
+.s1 .dot{background:var(--blu)}.s2 .dot{background:var(--gold)}.s3 .dot{background:var(--ok)}.s4 .dot{background:var(--no)}
+/* info */
+.info{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);margin:14px 0;padding:4px 16px}
+.info summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:12px 0;font-weight:700;cursor:pointer}
+.info summary::-webkit-details-marker{display:none}
+.info[open] summary svg{transform:rotate(180deg)}
+.info ol{margin:0 0 14px;padding-left:20px;color:var(--ink);font-size:15px}
+.info li{margin:8px 0}
+.info p{margin:0 0 14px;color:var(--mut);font-size:14px}
+.copy{border:0;background:var(--soft);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:700;margin:0 0 14px;cursor:pointer;width:100%}
+.empty{text-align:center;color:var(--mut);padding:48px 20px}
+.empty svg{width:40px;height:40px;margin:0 auto 10px;stroke:var(--mut);fill:none;stroke-width:1.6;opacity:.6}
+.sk{height:320px;border-radius:var(--r);margin:14px 0;background:linear-gradient(90deg,var(--card) 0%,var(--soft) 50%,var(--card) 100%);background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:8px 16px}
+/* bottom nav */
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:10;display:flex;gap:4px;padding:5px;border-radius:99px;background:rgba(20,22,26,.86);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+nav button{border:0;background:transparent;color:rgba(255,255,255,.7);padding:10px 16px;border-radius:99px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+nav button.on{background:#fff;color:#14161a}
+nav em{font-style:normal;font-size:12px;min-width:20px;padding:1px 6px;border-radius:99px;background:rgba(255,255,255,.16)}
+nav button.on em{background:var(--gold);color:#14161a}
+@media (min-width:700px){main{padding-left:0;padding-right:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header>
-  <h1>🏡 Apartment Shortlist</h1>
-  <p>2 bed · 2 bath · under $3,000 · large dog OK · Orange County</p>
-  <div class="pills"><span class="pill">Anaheim</span><span class="pill">Santa Ana</span><span class="pill">Costa Mesa</span><span class="pill">Tustin</span><span class="pill" id="upd">Updated</span></div>
-</header>
-<main>
-  <div class="bar">
-    <div class="tabs" role="tablist">
-      <button data-g="s" class="on">⭐ Shortlist</button>
-      <button data-g="b">More options</button>
-      <button data-g="f">❤️ Saved</button>
+  <div class="wrap">
+    <div class="eyebrow">Orange County · <span id="upd">Updating…</span></div>
+    <h1>Apartment Shortlist</h1>
+    <p>Anaheim, Santa Ana, Costa Mesa and Tustin</p>
+    <div class="specs">
+      <div class="spec"><b>2</b><span>Beds</span></div>
+      <div class="spec"><b>2</b><span>Baths</span></div>
+      <div class="spec"><b>$3k</b><span>Max</span></div>
+      <div class="spec"><b>🐕</b><span>Big dog</span></div>
     </div>
-    <div class="row" id="cities"></div>
-    <div class="row">
-      <select class="chip" id="sort" aria-label="Sort">
-        <option value="best">Sort: best first</option>
-        <option value="price">Sort: lowest price</option>
-        <option value="size">Sort: biggest</option>
-      </select>
-    </div>
-    <div class="count" id="count"></div>
   </div>
-  <div id="list"></div>
+</header>
+<main class="wrap">
+  <div class="controls">
+    <div class="chips" id="cities"></div>
+    <div class="sub-row">
+      <div class="count" id="count"></div>
+      <label class="sort">
+        <select id="sort" aria-label="Sort">
+          <option value="best">Best match</option>
+          <option value="price">Lowest price</option>
+          <option value="size">Most space</option>
+          <option value="new">Newest building</option>
+        </select>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+      </label>
+    </div>
+  </div>
+  <p class="tip" id="tip"></p>
+  <div id="list"><div class="sk"></div><div class="sk"></div></div>
 
-  <details>
-    <summary>📞 What to ask each building</summary>
-    <ol>
+  <details class="info">
+    <summary>What to ask each building <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <ol id="qs">
       <li>Do you allow a 90 lb dog? Any breed limits? Pet deposit and monthly pet rent?</li>
       <li>Any move-in specials right now, like weeks or months free?</li>
       <li>What is the "net effective rent" on a 12-month lease?</li>
@@ -92,61 +185,113 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:10px 16px 30px}
       <li>Does the unit have a balcony or patio and an upgraded kitchen?</li>
       <li>What is the full monthly cost with all fees, parking and pet rent?</li>
     </ol>
+    <button class="copy" id="copy">Copy questions</button>
   </details>
-  <details>
-    <summary>ℹ️ How this list works</summary>
-    <p>⭐ Shortlist: Zillow says large dogs OK, and the unit has a washer/dryer, A/C and a pool. "More options" allows large dogs but is missing one of those. Prices and availability change daily, so always open the listing to check. ❤️ and the status picker save on this phone only.</p>
+  <details class="info">
+    <summary>How this list works <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <p><b>Top picks</b> allow large dogs and have a washer/dryer, A/C and a pool. Each one was checked on the building's own website, with notes under "What we found". <b>More options</b> allow large dogs but miss one of those. Prices change daily, so open the listing before you call. Saved hearts and status only live on this phone.</p>
   </details>
+  <footer>Listings and photos from Zillow; notes from building websites. Not affiliated with any building.</footer>
 </main>
-<footer>Listings from Zillow. Not affiliated with any building.</footer>
+<nav id="nav">
+  <button data-g="s" class="on">Top picks <em id="n-s">0</em></button>
+  <button data-g="b">More <em id="n-b">0</em></button>
+  <button data-g="f">Saved <em id="n-f">0</em></button>
+</nav>
 <script>
 (()=>{
 const $=s=>document.querySelector(s);
-const money=n=>"$"+n.toLocaleString("en-US");
+const money=n=>"$"+Math.round(n).toLocaleString("en-US");
 const store={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let data=[],g="s",city="All",favs=new Set(store.get("favs")||[]),stat=store.get("stat")||{};
 const STAT=["Not contacted","Called / texted","Waiting to hear back","Tour booked","Toured - liked it","Toured - pass","Applied","Not available"];
+const SCLS={"Called / texted":"s1","Waiting to hear back":"s2","Tour booked":"s3","Toured - liked it":"s3","Applied":"s3","Toured - pass":"s4","Not available":"s4"};
+const VCLS={"best fit":"v-best","possible":"v-pos","borderline":"v-bord","long shot":"v-long","doesn't fit":"v-no"};
+const TIPS={s:"Checked on each building's website. Start with #1.",b:"Large dogs OK, but each misses a washer/dryer, A/C or pool.",f:""};
 const score=x=>x.l*2+x.ac+x.p+x.nw*2;
-function feat(ok,label){return `<span class="f${ok?"":" x"}">${ok?"✓":"✗"} ${label}</span>`}
-function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
-function card(x){
-  const id=x.url, rent=x.lo===x.hi?money(x.lo):`${money(x.lo)} – ${money(x.hi)}`;
+const yr=x=>x.yb||(x.yd?parseInt(x.yd)||1950:0);
+const bad=x=>x.ck&&x.ck.Verdict&&x.ck.Verdict.toLowerCase()==="doesn't fit"?1:0;
+const NOW=new Date().getFullYear();
+const built=x=>x.yb?`<span>Built <i>${x.yb}</i> · ${NOW-x.yb} yrs</span>`:x.yd?`<span>Built <i>${x.yd}</i></span>`:`<span>Year not listed</span>`;
+function gallery(x,top){
+  const P=x.ph||[];
+  const inner=P.length?`<div class="sc">${P.map((p,i)=>`<img src="https://photos.zillowstatic.com/fp/${p}-cc_ft_${i?576:960}.jpg" alt="${esc(x.n)} photo ${i+1}" loading="${i?"lazy":"eager"}" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`).join("")}</div>${P.length>1?`<span class="n">1 / ${P.length}</span>`:""}`
+    :`<div class="nophoto"><div>${I.home}No photos yet<br><small>Open the listing to see them</small></div></div>`;
+  return `<div class="gal">${inner}<div class="ov">${top}</div></div>`;
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const I={
+ wd:'<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 6h.01M11 6h.01"/></svg>',
+ ac:'<svg viewBox="0 0 24 24"><path d="M12 2v20M4.9 7l14.2 10M4.9 17 19.1 7M9 4l3 2 3-2M9 20l3-2 3 2"/></svg>',
+ pool:'<svg viewBox="0 0 24 24"><path d="M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M8 15V5a2 2 0 0 1 4 0M16 15V5a2 2 0 0 0-4 0M8 9h8M8 12h8"/></svg>',
+ dog:'<svg viewBox="0 0 24 24"><path d="M10 5.2C10 3.9 8.9 3 7.5 3S5 4 4.5 5.5L3 10l3 1 1.5-2V20h9v-6l2-2-1.5-6.5C16.5 4 15 3 13.5 3c-1 0-2 .8-2 2"/><path d="M10 14h3"/></svg>',
+ heart:'<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4 7.2 4c2 0 3.6 1.1 4.8 2.7C13.2 5.1 14.8 4 16.8 4 20.6 4 23 8 21.5 11.7 19.5 16.4 12 21 12 21z"/></svg>',
+ ext:'<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+ pin:'<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+ chev:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>',
+ home:'<svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>',
+ search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
+};
+const feat=(ok,ic,label)=>`<div class="f${ok?"":" x"}">${I[ic]}${ok?label:"No "+label.toLowerCase()}</div>`;
+function research(x){
+  if(!x.ck)return "";
+  const rows=Object.entries(x.ck).filter(([k,v])=>!["src","rk","Verdict"].includes(k)&&v);
+  if(!rows.length)return "";
+  const kv=rows.map(([k,v])=>`<div${k==="Heads up"||k==="Why"?' class="hl"':""}><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
+  const src=x.ck.src?`<a href="${esc(x.ck.src)}" target="_blank" rel="noopener">View source ↗</a>`:"";
+  return `<details class="ck"${x.g==="s"?" open":""}><summary>What we found <small>${rows.length} notes</small>${I.chev}</summary><dl class="kv">${kv}${src}</dl></details>`;
+}
+function card(x,i){
+  const id=x.url, rent=x.lo===x.hi?money(x.lo):`${money(x.lo)}–${money(x.hi).slice(1)}`;
   const maps="https://maps.google.com/?q="+encodeURIComponent(x.a+", "+x.c+", CA");
-  let ck="";
-  if(x.ck){const r=[];for(const [k,v] of Object.entries(x.ck)){if(k!=="src"&&k!=="rk"&&v)r.push(`<div><b>${esc(k)}</b> ${esc(v)}</div>`)}
-    if(x.ck.src)r.push(`<a href="${esc(x.ck.src)}" target="_blank" rel="noopener">Source</a>`);ck=`<div class="ck">${r.join("")}</div>`}
-  return `<article class="card${x.g==="s"?" top":""}">
-  <div class="hd"><div><h2>${esc(x.n)}</h2><div class="sub">${esc(x.c)} · ${esc(x.a)}</div></div>
-  <button class="fav" data-id="${esc(id)}" aria-label="Save">${favs.has(id)?"❤️":"🤍"}</button></div>
-  <div class="price">${rent}<span class="meta"> /mo</span></div>
-  <div class="meta">${x.sf?x.sf.toLocaleString()+" sq ft · ":""}${x.b===2?"2 bath":"1 full + 1 half bath (check)"} · ${x.u} unit${x.u>1?"s":""} open</div>
-  <div class="feat">${feat(x.l,"Washer/dryer")}${feat(x.ac,"A/C")}${feat(x.p,"Pool")}<span class="f">✓ Large dog OK</span>${x.nw?'<span class="f w">★ Newer building</span>':""}</div>
-  ${ck}
-  <div class="btns"><a class="btn p" href="${esc(x.url)}" target="_blank" rel="noopener">Open listing</a><a class="btn s" href="${maps}" target="_blank" rel="noopener">Map</a></div>
-  <select class="st" data-id="${esc(id)}" aria-label="Status">${STAT.map(s=>`<option${(stat[id]||STAT[0])===s?" selected":""}>${s}</option>`).join("")}</select>
+  const v=x.ck&&x.ck.Verdict, vc=v&&VCLS[v.toLowerCase()];
+  const rk=x.ck&&x.ck.rk&&g!=="f"?`<span class="rk">${x.ck.rk}</span>`:"";
+  const s=stat[id]||STAT[0];
+  return `<article class="card" style="animation-delay:${Math.min(i,6)*40}ms">
+  ${gallery(x,`${rk}${v?`<span class="badge ${vc||"v-long"}">${esc(v)}</span>`:""}${x.nw?'<span class="badge new">Newer building</span>':""}<button class="fav${favs.has(id)?" on":""}" data-id="${esc(id)}" aria-label="Save">${I.heart}</button>`)}
+  <div class="ch">
+    <h2>${esc(x.n)}</h2>
+    <div class="addr">${esc(x.a)}, ${esc(x.c)}</div>
+    <div class="pr"><b>${rent}</b><span>/ month</span></div>
+    <div class="stats">${x.sf?`<span><i>${x.sf.toLocaleString()}</i> sq ft</span>`:""}<span${x.b===2?"":' class="warn"'}><i>${x.b===2?"2":"1.5"}</i> bath${x.b===2?"":" (check)"}</span><span><i>${x.u}</i> open</span>${built(x)}</div>
+    <div class="feat">${feat(x.l,"wd","Washer/dryer")}${feat(x.ac,"ac","A/C")}${feat(x.p,"pool","Pool")}${feat(1,"dog","Big dog OK")}</div>
+  </div>
+  ${research(x)}
+  <div class="act"><a class="btn p" href="${esc(x.url)}" target="_blank" rel="noopener">View listing ${I.ext}</a><a class="btn s" href="${maps}" target="_blank" rel="noopener" aria-label="Map">${I.pin}</a></div>
+  <div class="status ${SCLS[s]||""}"><span class="dot"></span><label>Status</label><select class="st" data-id="${esc(id)}" aria-label="Status">${STAT.map(o=>`<option${s===o?" selected":""}>${o}</option>`).join("")}</select>${I.chev}</div>
   </article>`}
+function counts(){
+  $("#n-s").textContent=data.filter(x=>x.g==="s").length;
+  $("#n-b").textContent=data.filter(x=>x.g==="b").length;
+  $("#n-f").textContent=data.filter(x=>favs.has(x.url)).length;
+}
 function render(){
   let L=data.filter(x=>g==="f"?favs.has(x.url):x.g===g);
   if(city!=="All")L=L.filter(x=>x.c===city);
   const s=$("#sort").value;
-  L.sort(s==="price"?(a,b)=>a.lo-b.lo:s==="size"?(a,b)=>(b.sf||0)-(a.sf||0):(a,b)=>((a.ck&&a.ck.rk)||99)-((b.ck&&b.ck.rk)||99)||score(b)-score(a)||(b.sf||0)-(a.sf||0));
+  L.sort(s==="price"?(a,b)=>a.lo-b.lo:s==="size"?(a,b)=>(b.sf||0)-(a.sf||0):s==="new"?(a,b)=>yr(b)-yr(a):(a,b)=>bad(a)-bad(b)||((a.ck&&a.ck.rk)||99)-((b.ck&&b.ck.rk)||99)||score(b)-score(a)||(b.sf||0)-(a.sf||0));
   $("#count").textContent=`${L.length} apartment${L.length===1?"":"s"}`;
-  $("#list").innerHTML=L.length?L.map(card).join(""):`<div class="empty">${g==="f"?"Tap 🤍 on any apartment to save it here.":"Nothing here for this city."}</div>`;
+  $("#tip").textContent=TIPS[g];$("#tip").style.display=TIPS[g]?"":"none";
+  $("#list").innerHTML=L.length?L.map(card).join(""):`<div class="empty">${g==="f"?I.heart+"Tap the heart on any apartment to save it here.":I.search+"Nothing in this city yet."}</div>`;
+  counts();
 }
 function cities(){
-  const cs=["All",...new Set(data.map(x=>x.c))];
+  const cs=["All",...[...new Set(data.map(x=>x.c))].sort()];
   $("#cities").innerHTML=cs.map(c=>`<button class="chip${c===city?" on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
 }
 document.addEventListener("click",e=>{
   const t=e.target.closest("button");if(!t)return;
-  if(t.dataset.g){g=t.dataset.g;document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b===t));render()}
+  if(t.dataset.g){g=t.dataset.g;document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b===t));render();window.scrollTo({top:0})}
   else if(t.dataset.c){city=t.dataset.c;cities();render()}
-  else if(t.classList.contains("fav")){const id=t.dataset.id;favs.has(id)?favs.delete(id):favs.add(id);store.set("favs",[...favs]);t.textContent=favs.has(id)?"❤️":"🤍";if(g==="f")render()}
+  else if(t.classList.contains("fav")){const id=t.dataset.id;favs.has(id)?favs.delete(id):favs.add(id);store.set("favs",[...favs]);t.classList.toggle("on",favs.has(id));if(navigator.vibrate)navigator.vibrate(8);g==="f"?render():counts()}
+  else if(t.id==="copy"){const q=[...document.querySelectorAll("#qs li")].map((l,i)=>`${i+1}. ${l.textContent}`).join("\n");
+    (navigator.clipboard?navigator.clipboard.writeText(q):Promise.reject()).then(()=>{t.textContent="Copied ✓";setTimeout(()=>t.textContent="Copy questions",1600)}).catch(()=>{t.textContent="Press and hold the list to copy"})}
 });
 document.addEventListener("change",e=>{
   if(e.target.id==="sort")render();
-  else if(e.target.classList.contains("st")){stat[e.target.dataset.id]=e.target.value;store.set("stat",stat)}
+  else if(e.target.classList.contains("st")){stat[e.target.dataset.id]=e.target.value;store.set("stat",stat);const w=e.target.closest(".status");w.className="status "+(SCLS[e.target.value]||"")}
 });
+document.addEventListener("scroll",e=>{const t=e.target;if(t.classList&&t.classList.contains("sc")){const n=t.parentNode.querySelector(".n");if(n)n.textContent=`${Math.round(t.scrollLeft/t.clientWidth)+1} / ${t.children.length}`}},true);
 fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{data=d.listings;$("#upd").textContent="Updated "+d.updated;cities();render()})
  .catch(()=>{$("#list").innerHTML='<div class="empty">Could not load the list. Pull down to refresh.</div>'});
 })();
