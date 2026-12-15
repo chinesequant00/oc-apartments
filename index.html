@@ -113,7 +113,7 @@ function card(x){
   const id=x.url, rent=x.lo===x.hi?money(x.lo):`${money(x.lo)} – ${money(x.hi)}`;
   const maps="https://maps.google.com/?q="+encodeURIComponent(x.a+", "+x.c+", CA");
   let ck="";
-  if(x.ck){const r=[];for(const [k,v] of Object.entries(x.ck)){if(k!=="src"&&v)r.push(`<div><b>${esc(k)}</b> ${esc(v)}</div>`)}
+  if(x.ck){const r=[];for(const [k,v] of Object.entries(x.ck)){if(k!=="src"&&k!=="rk"&&v)r.push(`<div><b>${esc(k)}</b> ${esc(v)}</div>`)}
     if(x.ck.src)r.push(`<a href="${esc(x.ck.src)}" target="_blank" rel="noopener">Source</a>`);ck=`<div class="ck">${r.join("")}</div>`}
   return `<article class="card${x.g==="s"?" top":""}">
   <div class="hd"><div><h2>${esc(x.n)}</h2><div class="sub">${esc(x.c)} · ${esc(x.a)}</div></div>
@@ -129,7 +129,7 @@ function render(){
   let L=data.filter(x=>g==="f"?favs.has(x.url):x.g===g);
   if(city!=="All")L=L.filter(x=>x.c===city);
   const s=$("#sort").value;
-  L.sort(s==="price"?(a,b)=>a.lo-b.lo:s==="size"?(a,b)=>(b.sf||0)-(a.sf||0):(a,b)=>score(b)-score(a)||(b.sf||0)-(a.sf||0));
+  L.sort(s==="price"?(a,b)=>a.lo-b.lo:s==="size"?(a,b)=>(b.sf||0)-(a.sf||0):(a,b)=>((a.ck&&a.ck.rk)||99)-((b.ck&&b.ck.rk)||99)||score(b)-score(a)||(b.sf||0)-(a.sf||0));
   $("#count").textContent=`${L.length} apartment${L.length===1?"":"s"}`;
   $("#list").innerHTML=L.length?L.map(card).join(""):`<div class="empty">${g==="f"?"Tap 🤍 on any apartment to save it here.":"Nothing here for this city."}</div>`;
 }
