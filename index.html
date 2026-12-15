@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14213d">
+<title>OC Apartment Shortlist</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏡</text></svg>">
+<style>
+:root{--navy:#14213d;--gold:#f5b700;--bg:#f6f4ef;--card:#fff;--ink:#1d1d1f;--mut:#6b6b70;--ok:#1a7f37;--no:#b3261e;--line:#e6e2d8;--r:16px}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+header{background:var(--navy);color:#fff;padding:22px 18px 18px;padding-top:max(22px,env(safe-area-inset-top))}
+header h1{margin:0;font-size:24px}
+header p{margin:6px 0 0;opacity:.85;font-size:14px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.pill{background:rgba(255,255,255,.14);border-radius:99px;padding:4px 10px;font-size:13px}
+main{max-width:720px;margin:0 auto;padding:12px 12px 80px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px}
+.tabs{display:flex;background:#e9e5da;border-radius:12px;padding:4px;gap:4px}
+.tabs button{flex:1;border:0;background:none;padding:10px 6px;border-radius:9px;font:600 14px inherit;color:var(--mut);font-family:inherit}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.row{display:flex;gap:8px;margin-top:8px;overflow-x:auto;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 12px;font:14px inherit;font-family:inherit;color:var(--ink)}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+select.chip{appearance:none;-webkit-appearance:none;padding-right:12px}
+.count{color:var(--mut);font-size:13px;margin:6px 2px 0}
+.card{background:var(--card);border-radius:var(--r);padding:16px;margin:12px 0;box-shadow:0 1px 2px rgba(0,0,0,.06);border:1px solid var(--line)}
+.card.top{border:2px solid var(--gold)}
+.hd{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.hd h2{margin:0;font-size:18px;line-height:1.25}
+.sub{color:var(--mut);font-size:14px;margin-top:2px}
+.fav{border:0;background:none;font-size:26px;line-height:1;padding:0 2px;cursor:pointer}
+.price{font-size:22px;font-weight:700;margin:10px 0 2px}
+.meta{color:var(--mut);font-size:14px}
+.feat{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.f{font-size:13px;padding:4px 9px;border-radius:99px;background:#eef6f0;color:var(--ok);font-weight:600}
+.f.x{background:#f7eceb;color:var(--no);font-weight:500}
+.f.w{background:#fff6d6;color:#7a5a00}
+.ck{background:#f7f5ef;border-radius:12px;padding:10px 12px;font-size:14px;margin:10px 0}
+.ck b{display:inline-block;min-width:78px}
+.ck div{margin:3px 0}
+.ck a{color:var(--mut);font-size:12px}
+.btns{display:flex;gap:8px;margin-top:12px}
+.btn{flex:1;text-align:center;text-decoration:none;padding:12px;border-radius:12px;font-weight:600;font-size:15px}
+.btn.p{background:var(--navy);color:#fff}
+.btn.s{background:#eee9dd;color:var(--ink)}
+.st{margin-top:10px;width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);font:15px inherit;font-family:inherit;background:#fff;color:var(--ink)}
+details{background:#fff;border-radius:var(--r);border:1px solid var(--line);padding:14px 16px;margin:12px 0}
+summary{font-weight:700;cursor:pointer}
+details li{margin:6px 0}
+.empty{text-align:center;color:var(--mut);padding:30px}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:10px 16px 30px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🏡 Apartment Shortlist</h1>
+  <p>2 bed · 2 bath · under $3,000 · large dog OK · Orange County</p>
+  <div class="pills"><span class="pill">Anaheim</span><span class="pill">Santa Ana</span><span class="pill">Costa Mesa</span><span class="pill">Tustin</span><span class="pill" id="upd">Updated</span></div>
+</header>
+<main>
+  <div class="bar">
+    <div class="tabs" role="tablist">
+      <button data-g="s" class="on">⭐ Shortlist</button>
+      <button data-g="b">More options</button>
+      <button data-g="f">❤️ Saved</button>
+    </div>
+    <div class="row" id="cities"></div>
+    <div class="row">
+      <select class="chip" id="sort" aria-label="Sort">
+        <option value="best">Sort: best first</option>
+        <option value="price">Sort: lowest price</option>
+        <option value="size">Sort: biggest</option>
+      </select>
+    </div>
+    <div class="count" id="count"></div>
+  </div>
+  <div id="list"></div>
+
+  <details>
+    <summary>📞 What to ask each building</summary>
+    <ol>
+      <li>Do you allow a 90 lb dog? Any breed limits? Pet deposit and monthly pet rent?</li>
+      <li>Any move-in specials right now, like weeks or months free?</li>
+      <li>What is the "net effective rent" on a 12-month lease?</li>
+      <li>Do you have a 2 bed / 2 bath on the 1st floor? When is it available?</li>
+      <li>Parking: garage or covered? How much extra?</li>
+      <li>Is there a gym, dog park or pet area, and is the building gated?</li>
+      <li>Does the unit have a balcony or patio and an upgraded kitchen?</li>
+      <li>What is the full monthly cost with all fees, parking and pet rent?</li>
+    </ol>
+  </details>
+  <details>
+    <summary>ℹ️ How this list works</summary>
+    <p>⭐ Shortlist: Zillow says large dogs OK, and the unit has a washer/dryer, A/C and a pool. "More options" allows large dogs but is missing one of those. Prices and availability change daily, so always open the listing to check. ❤️ and the status picker save on this phone only.</p>
+  </details>
+</main>
+<footer>Listings from Zillow. Not affiliated with any building.</footer>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const money=n=>"$"+n.toLocaleString("en-US");
+const store={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let data=[],g="s",city="All",favs=new Set(store.get("favs")||[]),stat=store.get("stat")||{};
+const STAT=["Not contacted","Called / texted","Waiting to hear back","Tour booked","Toured - liked it","Toured - pass","Applied","Not available"];
+const score=x=>x.l*2+x.ac+x.p+x.nw*2;
+function feat(ok,label){return `<span class="f${ok?"":" x"}">${ok?"✓":"✗"} ${label}</span>`}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function card(x){
+  const id=x.url, rent=x.lo===x.hi?money(x.lo):`${money(x.lo)} – ${money(x.hi)}`;
+  const maps="https://maps.google.com/?q="+encodeURIComponent(x.a+", "+x.c+", CA");
+  let ck="";
+  if(x.ck){const r=[];for(const [k,v] of Object.entries(x.ck)){if(k!=="src"&&v)r.push(`<div><b>${esc(k)}</b> ${esc(v)}</div>`)}
+    if(x.ck.src)r.push(`<a href="${esc(x.ck.src)}" target="_blank" rel="noopener">Source</a>`);ck=`<div class="ck">${r.join("")}</div>`}
+  return `<article class="card${x.g==="s"?" top":""}">
+  <div class="hd"><div><h2>${esc(x.n)}</h2><div class="sub">${esc(x.c)} · ${esc(x.a)}</div></div>
+  <button class="fav" data-id="${esc(id)}" aria-label="Save">${favs.has(id)?"❤️":"🤍"}</button></div>
+  <div class="price">${rent}<span class="meta"> /mo</span></div>
+  <div class="meta">${x.sf?x.sf.toLocaleString()+" sq ft · ":""}${x.b===2?"2 bath":"1 full + 1 half bath (check)"} · ${x.u} unit${x.u>1?"s":""} open</div>
+  <div class="feat">${feat(x.l,"Washer/dryer")}${feat(x.ac,"A/C")}${feat(x.p,"Pool")}<span class="f">✓ Large dog OK</span>${x.nw?'<span class="f w">★ Newer building</span>':""}</div>
+  ${ck}
+  <div class="btns"><a class="btn p" href="${esc(x.url)}" target="_blank" rel="noopener">Open listing</a><a class="btn s" href="${maps}" target="_blank" rel="noopener">Map</a></div>
+  <select class="st" data-id="${esc(id)}" aria-label="Status">${STAT.map(s=>`<option${(stat[id]||STAT[0])===s?" selected":""}>${s}</option>`).join("")}</select>
+  </article>`}
+function render(){
+  let L=data.filter(x=>g==="f"?favs.has(x.url):x.g===g);
+  if(city!=="All")L=L.filter(x=>x.c===city);
+  const s=$("#sort").value;
+  L.sort(s==="price"?(a,b)=>a.lo-b.lo:s==="size"?(a,b)=>(b.sf||0)-(a.sf||0):(a,b)=>score(b)-score(a)||(b.sf||0)-(a.sf||0));
+  $("#count").textContent=`${L.length} apartment${L.length===1?"":"s"}`;
+  $("#list").innerHTML=L.length?L.map(card).join(""):`<div class="empty">${g==="f"?"Tap 🤍 on any apartment to save it here.":"Nothing here for this city."}</div>`;
+}
+function cities(){
+  const cs=["All",...new Set(data.map(x=>x.c))];
+  $("#cities").innerHTML=cs.map(c=>`<button class="chip${c===city?" on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.g){g=t.dataset.g;document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b===t));render()}
+  else if(t.dataset.c){city=t.dataset.c;cities();render()}
+  else if(t.classList.contains("fav")){const id=t.dataset.id;favs.has(id)?favs.delete(id):favs.add(id);store.set("favs",[...favs]);t.textContent=favs.has(id)?"❤️":"🤍";if(g==="f")render()}
+});
+document.addEventListener("change",e=>{
+  if(e.target.id==="sort")render();
+  else if(e.target.classList.contains("st")){stat[e.target.dataset.id]=e.target.value;store.set("stat",stat)}
+});
+fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{data=d.listings;$("#upd").textContent="Updated "+d.updated;cities();render()})
+ .catch(()=>{$("#list").innerHTML='<div class="empty">Could not load the list. Pull down to refresh.</div>'});
+})();
+</script>
+</body>
+</html>
