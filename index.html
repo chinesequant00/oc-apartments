@@ -208,7 +208,7 @@ nav button.on em{background:var(--gold);color:#14161a}
     <summary>How this list works <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg></summary>
     <p><b>Top picks</b> allow large dogs and have a washer/dryer, A/C and a pool. Each one was checked on the building's own website, with notes under "What we found". <b>More options</b> allow large dogs but miss one of those. Prices change daily, so open the listing before you call. Saved hearts and status only live on this phone.</p>
   </details>
-  <footer>Listings and photos from Zillow; notes from building websites. Not affiliated with any building.</footer>
+  <footer>Listings from Zillow, Apartments.com, Redfin, HotPads, Apartment List &amp; Craigslist OC; notes from building websites. Not affiliated with any building.</footer>
 </main>
 <nav id="nav">
   <button data-g="s" class="on">Top picks <em id="n-s">0</em></button>
@@ -281,7 +281,7 @@ function card(x,i){
     <h2>${esc(x.n)}</h2>
     <div class="addr">${esc(x.a)}, ${esc(x.c)}</div>
     <div class="pr"><b>${rent}</b><span>/ month</span></div>
-    <div class="stats">${x.sf?`<span><i>${x.sf.toLocaleString()}</i> sq ft</span>`:""}<span${x.b===2?"":' class="warn"'}><i>${x.b===2?"2":"1.5"}</i> bath${x.b===2?"":" (check)"}</span><span><i>${x.u}</i> open</span>${built(x)}</div>
+    <div class="stats">${x.sf?`<span><i>${x.sf.toLocaleString()}</i> sq ft</span>`:""}<span${x.b>=2?"":' class="warn"'}><i>${x.b>=2?x.b:x.b===1?"1.5":"?"}</i> bath${x.b>=2?"":" (check)"}</span>${x.u?`<span><i>${x.u}</i> open</span>`:""}${built(x)}</div>
     <div class="feat">${feat(x.l,"wd","Washer/dryer")}${feat(x.ac,"ac","A/C")}${feat(x.p,"pool","Pool")}${feat(1,"dog","Big dog OK")}</div>
   </div>
   ${research(x)}
