@@ -88,7 +88,7 @@ h2{margin:0 0 2px;font-size:20px;line-height:1.2;letter-spacing:-.015em}
 .f{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:14px;background:var(--okb);color:var(--ok);font-size:11.5px;font-weight:600;text-align:center;line-height:1.15}
 .f svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .f.x{background:var(--soft);color:var(--mut);opacity:.75}
-.f.x svg{opacity:.6}
+.f.no{background:var(--nob);color:var(--no)}
 /* photos */
 .gal{position:relative;aspect-ratio:16/10;background:var(--soft)}
 .gal .sc{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
@@ -145,8 +145,8 @@ h2{margin:0 0 2px;font-size:20px;line-height:1.2;letter-spacing:-.015em}
 @keyframes sh{to{background-position:-200% 0}}
 footer{color:var(--mut);font-size:12px;text-align:center;padding:8px 16px}
 /* bottom nav */
-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:10;display:flex;gap:4px;padding:5px;border-radius:99px;background:rgba(20,22,26,.86);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
-nav button{border:0;background:transparent;color:rgba(255,255,255,.7);padding:10px 16px;border-radius:99px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:10;display:flex;gap:3px;padding:5px;border-radius:99px;background:rgba(20,22,26,.88);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100vw - 16px)}
+nav button{border:0;background:transparent;color:rgba(255,255,255,.72);padding:9px 12px;border-radius:99px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
 nav button.on{background:#fff;color:#14161a}
 nav em{font-style:normal;font-size:12px;min-width:20px;padding:1px 6px;border-radius:99px;background:rgba(255,255,255,.16)}
 nav button.on em{background:var(--gold);color:#14161a}
@@ -211,8 +211,9 @@ nav button.on em{background:var(--gold);color:#14161a}
   <footer>Listings from Zillow, Apartments.com, Redfin, HotPads, Apartment List &amp; Craigslist OC; notes from building websites. Not affiliated with any building.</footer>
 </main>
 <nav id="nav">
-  <button data-g="s" class="on">Top picks <em id="n-s">0</em></button>
+  <button data-g="s" class="on">Top <em id="n-s">0</em></button>
   <button data-g="b">More <em id="n-b">0</em></button>
+  <button data-g="n">No dogs <em id="n-n">0</em></button>
   <button data-g="f">Saved <em id="n-f">0</em></button>
 </nav>
 <script>
@@ -224,15 +225,16 @@ let data=[],g="s",city="All",favs=new Set(store.get("favs")||[]),stat=store.get(
 const STAT=["Not contacted","Called / texted","Waiting to hear back","Tour booked","Toured - liked it","Toured - pass","Applied","Not available"];
 const SCLS={"Called / texted":"s1","Waiting to hear back":"s2","Tour booked":"s3","Toured - liked it":"s3","Applied":"s3","Toured - pass":"s4","Not available":"s4"};
 const VCLS={"best fit":"v-best","possible":"v-pos","borderline":"v-bord","long shot":"v-long","doesn't fit":"v-no"};
-const TIPS={s:"Checked on each building's website. Start with #1.",b:"Large dogs OK, but each misses a washer/dryer, A/C or pool.",f:""};
+const TIPS={s:"Checked on each building's website. Start with #1.",b:"Large dogs OK, but each misses a washer/dryer, A/C or pool.",n:"No large dogs listed (or dog weight/pet limits apply). Confirm pet rules before touring.",f:""};
 const score=x=>x.l*2+x.ac+x.p+x.nw*2;
 const yr=x=>x.yb||(x.yd?parseInt(x.yd)||1950:0);
 const bad=x=>x.ck&&x.ck.Verdict&&x.ck.Verdict.toLowerCase()==="doesn't fit"?1:0;
 const NOW=new Date().getFullYear();
 const built=x=>x.yb?`<span>Built <i>${x.yb}</i> · ${NOW-x.yb} yrs</span>`:x.yd?`<span>Built <i>${x.yd}</i></span>`:`<span>Year not listed</span>`;
+function imgUrl(p,i){return /^https?:\/\//i.test(p)?p:`https://photos.zillowstatic.com/fp/${p}-cc_ft_${i?576:960}.jpg`}
 function gallery(x,top){
   const P=x.ph||[];
-  const inner=P.length?`<div class="sc">${P.map((p,i)=>`<img src="https://photos.zillowstatic.com/fp/${p}-cc_ft_${i?576:960}.jpg" alt="${esc(x.n)} photo ${i+1}" loading="${i?"lazy":"eager"}" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`).join("")}</div>${P.length>1?`<span class="n">1 / ${P.length}</span>`:""}`
+  const inner=P.length?`<div class="sc">${P.map((p,i)=>`<img src="${esc(imgUrl(p,i))}" alt="${esc(x.n)} photo ${i+1}" loading="${i?"lazy":"eager"}" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`).join("")}</div>${P.length>1?`<span class="n">1 / ${P.length}</span>`:""}`
     :`<div class="nophoto"><div>${I.home}No photos yet<br><small>Open the listing to see them</small></div></div>`;
   return `<div class="gal">${inner}<div class="ov">${top}</div></div>`;
 }
@@ -282,7 +284,7 @@ function card(x,i){
     <div class="addr">${esc(x.a)}, ${esc(x.c)}</div>
     <div class="pr"><b>${rent}</b><span>/ month</span></div>
     <div class="stats">${x.sf?`<span><i>${x.sf.toLocaleString()}</i> sq ft</span>`:""}<span${x.b>=2?"":' class="warn"'}><i>${x.b>=2?x.b:x.b===1?"1.5":"?"}</i> bath${x.b>=2?"":" (check)"}</span>${x.u?`<span><i>${x.u}</i> open</span>`:""}${built(x)}</div>
-    <div class="feat">${feat(x.l,"wd","Washer/dryer")}${feat(x.ac,"ac","A/C")}${feat(x.p,"pool","Pool")}${feat(1,"dog","Big dog OK")}</div>
+    <div class="feat">${feat(x.l,"wd","Washer/dryer")}${feat(x.ac,"ac","A/C")}${feat(x.p,"pool","Pool")}${x.g==="n"?`<div class="f no">${I.dog}No big dogs</div>`:feat(1,"dog","Big dog OK")}</div>
   </div>
   ${research(x)}
   <div class="act"><a class="btn p" href="${esc(x.url)}" target="_blank" rel="noopener">View listing ${I.ext}</a><a class="btn s" href="${maps}" target="_blank" rel="noopener" aria-label="Map">${I.pin}</a></div>
@@ -291,6 +293,7 @@ function card(x,i){
 function counts(){
   $("#n-s").textContent=data.filter(x=>x.g==="s").length;
   $("#n-b").textContent=data.filter(x=>x.g==="b").length;
+  $("#n-n").textContent=data.filter(x=>x.g==="n").length;
   $("#n-f").textContent=data.filter(x=>favs.has(x.url)).length;
 }
 function render(){
