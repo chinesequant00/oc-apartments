@@ -174,6 +174,7 @@ nav button.on em{background:var(--gold);color:#14161a}
 <main class="wrap">
   <div class="controls">
     <div class="chips" id="cities"></div>
+    <div class="chips" id="filters" style="margin-top:8px"></div>
     <div class="sub-row">
       <div class="count" id="count"></div>
       <label class="sort">
@@ -213,7 +214,7 @@ nav button.on em{background:var(--gold);color:#14161a}
 <nav id="nav">
   <button data-g="s" class="on">Top <em id="n-s">0</em></button>
   <button data-g="b">More <em id="n-b">0</em></button>
-  <button data-g="n" hidden>No dogs <em id="n-n">0</em></button>
+  <button data-g="n">Ask first <em id="n-n">0</em></button>
   <button data-g="f">Saved <em id="n-f">0</em></button>
 </nav>
 <script>
@@ -221,11 +222,11 @@ nav button.on em{background:var(--gold);color:#14161a}
 const $=s=>document.querySelector(s);
 const money=n=>"$"+Math.round(n).toLocaleString("en-US");
 const store={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let data=[],g="s",city="All",favs=new Set(store.get("favs")||[]),stat=store.get("stat")||{};
+let data=[],g="s",city="All",F=Object.assign({hide:1},store.get("flt")||{}),favs=new Set(store.get("favs")||[]),stat=store.get("stat")||{};
 const STAT=["Not contacted","Called / texted","Waiting to hear back","Tour booked","Toured - liked it","Toured - pass","Applied","Not available"];
 const SCLS={"Called / texted":"s1","Waiting to hear back":"s2","Tour booked":"s3","Toured - liked it":"s3","Applied":"s3","Toured - pass":"s4","Not available":"s4"};
 const VCLS={"best fit":"v-best","possible":"v-pos","borderline":"v-bord","long shot":"v-long","doesn't fit":"v-no"};
-const TIPS={s:"Checked on each building's website. Start with #1.",b:"Large dogs OK, but each misses a washer/dryer, A/C or pool.",n:"No large dogs listed (or dog weight/pet limits apply). Confirm pet rules before touring.",f:""};
+const TIPS={s:"Checked on each building's website. Start with #1.",b:"Large dogs OK, but each misses a washer/dryer, A/C or pool.",n:"Dog size is not listed, so ask before you tour. Buildings with a small dog limit are hidden unless you turn off \"Hide ruled out\".",f:""};
 const score=x=>x.l*2+x.ac+x.p+x.nw*2;
 const yr=x=>x.yb||(x.yd?parseInt(x.yd)||1950:0);
 const bad=x=>x.ck&&x.ck.Verdict&&x.ck.Verdict.toLowerCase()==="doesn't fit"?1:0;
@@ -284,7 +285,7 @@ function card(x,i){
     <div class="addr">${esc(x.a)}, ${esc(x.c)}</div>
     <div class="pr"><b>${rent}</b><span>/ month</span></div>
     <div class="stats">${x.sf?`<span><i>${x.sf.toLocaleString()}</i> sq ft</span>`:""}<span${x.b>=2?"":' class="warn"'}><i>${x.b>=2?x.b:x.b===1?"1.5":"?"}</i> bath${x.b>=2?"":" (check)"}</span>${x.u?`<span><i>${x.u}</i> open</span>`:""}${built(x)}</div>
-    <div class="feat">${feat(x.l,"wd","Washer/dryer")}${feat(x.ac,"ac","A/C")}${feat(x.p,"pool","Pool")}${x.g==="n"?`<div class="f no">${I.dog}No big dogs</div>`:feat(1,"dog","Big dog OK")}</div>
+    <div class="feat">${feat(x.l,"wd","Washer/dryer")}${feat(x.ac,"ac","A/C")}${feat(x.p,"pool","Pool")}${x.g==="n"?`<div class="f no">${I.dog}${x.x?"Dog limit too small":"Dog size not listed"}</div>`:feat(1,"dog","Big dog OK")}</div>
   </div>
   ${research(x)}
   <div class="act"><a class="btn p" href="${esc(x.url)}" target="_blank" rel="noopener">View listing ${I.ext}</a><a class="btn s" href="${maps}" target="_blank" rel="noopener" aria-label="Map">${I.pin}</a></div>
@@ -296,9 +297,17 @@ function counts(){
   $("#n-n").textContent=data.filter(x=>x.g==="n").length;
   $("#n-f").textContent=data.filter(x=>favs.has(x.url)).length;
 }
+const FLT=[["wd","Washer/dryer",x=>x.l],["ac","A/C",x=>x.ac],["pool","Pool",x=>x.p],["ph","Has photos",x=>(x.ph||[]).length],["big","1,000+ sq ft",x=>(x.sf||0)>=1000],["cheap","Under $2,800",x=>x.lo&&x.lo<2800]];
+function filters(){
+  const any=FLT.some(f=>F[f[0]])||(g==="n"&&!F.hide);
+  $("#filters").innerHTML=(g==="n"?`<button class="chip${F.hide?" on":""}" data-f="hide">Hide ruled out</button>`:"")+FLT.map(f=>`<button class="chip${F[f[0]]?" on":""}" data-f="${f[0]}">${f[1]}</button>`).join("")+(any?'<button class="chip" data-f="clear">Clear</button>':"");
+}
 function render(){
   let L=data.filter(x=>g==="f"?favs.has(x.url):x.g===g);
   if(city!=="All")L=L.filter(x=>x.c===city);
+  if(g==="n"&&F.hide)L=L.filter(x=>!x.x);
+  FLT.forEach(f=>{if(F[f[0]])L=L.filter(f[2])});
+  filters();
   const s=$("#sort").value;
   L.sort(s==="price"?(a,b)=>a.lo-b.lo:s==="size"?(a,b)=>(b.sf||0)-(a.sf||0):s==="new"?(a,b)=>yr(b)-yr(a):(a,b)=>bad(a)-bad(b)||((a.ck&&a.ck.rk)||99)-((b.ck&&b.ck.rk)||99)||score(b)-score(a)||(b.sf||0)-(a.sf||0));
   $("#count").textContent=`${L.length} apartment${L.length===1?"":"s"}`;
@@ -313,6 +322,7 @@ function cities(){
 document.addEventListener("click",e=>{
   const t=e.target.closest("button");if(!t)return;
   if(t.dataset.g){g=t.dataset.g;document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b===t));render();window.scrollTo({top:0})}
+  else if(t.dataset.f){const k=t.dataset.f;if(k==="clear"){F={hide:1}}else F[k]=F[k]?0:1;if(k==="clear"&&g==="n")F.hide=1;store.set("flt",F);render()}
   else if(t.dataset.c){city=t.dataset.c;cities();render()}
   else if(t.classList.contains("fav")){const id=t.dataset.id;favs.has(id)?favs.delete(id):favs.add(id);store.set("favs",[...favs]);t.classList.toggle("on",favs.has(id));if(navigator.vibrate)navigator.vibrate(8);g==="f"?render():counts()}
   else if(t.id==="theme"){const next=isDark()?"light":"dark";document.documentElement.dataset.theme=next;try{localStorage.setItem("theme",next)}catch(e){}syncTheme()}
